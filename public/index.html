@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset trading | Fabric lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><strong>Fabric lab</strong><a id="other" target="_blank" rel="noopener">Open other desk ↗</a></div></header>
+  <main>
+    <p id="identity">Connecting to peer…</p>
+    <h1>Asset trading</h1>
+    <p id="desk-info"></p>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="ledger">
+      <div class="section-head"><h2>Shared ledger</h2><button id="refresh" class="secondary">Refresh ledger</button></div>
+      <div class="scroll"><table>
+        <caption class="sr">Select an asset to trade</caption>
+        <thead><tr><th>Asset ID</th><th>Description</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody id="assets"></tbody>
+      </table></div>
+      <p id="empty" hidden>No assets yet. List one from the Org1 seller desk.</p>
+    </section>
+    <details id="listing" hidden>
+      <summary>List a new asset</summary>
+      <form id="create-form">
+        <label>Asset ID<input name="id" placeholder="LOOM-01" required maxlength="32" pattern="[A-Z0-9][A-Z0-9\-]{0,31}"></label>
+        <label>Description<input name="description" placeholder="Handloom machine" required maxlength="100"></label>
+        <button>List asset</button>
+      </form>
+    </details>
+    <section id="trade" hidden>
+      <div class="section-head"><h2 id="selected-id"></h2><span id="selected-state"></span></div>
+      <p id="receipt" hidden></p>
+      <div class="desk-grid">
+        <div>
+          <h3>Private price agreement</h3>
+          <p>Use the same trade code at both desks. Share it directly with your trading partner.</p>
+          <form id="terms-form">
+            <label>Price in whole taka<input name="price" required type="number" min="1" step="1" placeholder="110"></label>
+            <label>Trade code<input name="code" required pattern="[a-f0-9]{32}" maxlength="32" autocomplete="off" spellcheck="false"></label>
+            <div class="actions"><button type="button" id="generate" class="secondary">Generate code</button><button type="button" id="copy" class="secondary">Copy code</button></div>
+            <button>Save my terms</button>
+          </form>
+          <button id="read-terms" class="secondary">Read my saved terms</button>
+          <p id="terms-result"></p>
+        </div>
+        <div id="settlement"><h3>Settle trade</h3>
+          <p>Org1 requests the transfer. Both peers verify the agreement before ownership changes to Org2.</p>
+          <button id="settle">Verify and transfer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

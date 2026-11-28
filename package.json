@@ -1,0 +1,24 @@
+{
+  "name": "fabric-asset-trading-lab",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node server/start.js",
+    "network": "bash scripts/network.sh",
+    "channel:members": "bash scripts/members.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "test": "node --test test/contract.test.js",
+    "test:live": "node --test test/live.test.js",
+    "pause": "bash scripts/pause.sh",
+    "auditor:join": "bash scripts/auditor.sh",
+    "auditor": "node server/auditor.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.4",
+    "@hyperledger/fabric-gateway": "^1.10.0",
+    "express": "^5.1.0"
+  }
+}

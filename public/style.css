@@ -1,0 +1,35 @@
+:root { font-family: "Inter", system-ui, sans-serif; color: #142d32; background: #f6f8f6; --accent: #136359; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #173c3b; color: white; }
+.bar, main { max-width: 980px; margin: auto; padding: 18px 24px; }
+.bar, .section-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header a { color: #e2f1cf; }
+h1, h2, h3 { margin: 0; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 650; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.12rem; }
+p, label, summary { line-height: 1.5; }
+#identity { color: var(--accent); font-weight: 700; margin-bottom: 0; }
+section, details { background: white; padding: 22px; margin: 18px 0; border: 1px solid #cad6cc; border-radius: 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: 16px; text-align: left; }
+td, th { padding: 12px 10px; border-bottom: 1px solid #e4eae3; }
+th { color: #47645d; font-size: .84rem; }
+tr.selected { background: #eef7eb; }
+button { cursor: pointer; background: var(--accent); border: 1px solid var(--accent); color: white; border-radius: 5px; font: inherit; padding: 8px 13px; }
+button.secondary { color: var(--accent); border-color: #b8cdc5; background: white; }
+button:disabled { cursor: default; opacity: .55; }
+td button { background: none; color: var(--accent); padding: 0; border: 0; text-decoration: underline; font-weight: 650; }
+label { display: grid; gap: 3px; font-weight: 550; font-size: .92rem; }
+input { font: inherit; border: 1px solid #abbcb4; border-radius: 4px; padding: 9px; width: 100%; }
+form { display: grid; gap: 12px; margin: 14px 0; max-width: 560px; }
+.actions { justify-content: start; flex-wrap: wrap; }
+.desk-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; margin-top: 18px; }
+summary { cursor: pointer; font-weight: 650; }
+#receipt, #terms-result { overflow-wrap: anywhere; }
+#message:not(:empty) { padding: 10px 14px; background: #e2efeb; border-left: 4px solid var(--accent); }
+#message.error { background: #fff1e9; border-color: #a74928; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) { .desk-grid { grid-template-columns: 1fr; } .bar, main, section, details { padding: 14px; } }

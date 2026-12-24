@@ -74,6 +74,8 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker "$USER"
 ```
 
+If `apt` reports a package conflict (`pkgProblemResolver::Resolve generated breaks`), this PC already has `docker-ce` installed — skip `docker.io` and run `sudo apt install -y git curl jq ca-certificates docker-compose-plugin` instead.
+
 Sign out and back in for Docker group membership to take effect, then repeat `docker info`. Run subsequent Fabric and npm commands as your regular user.
 
 If Node is missing or too old, use nvm. For a fresh user account without nvm, install it once using the command below. [nvm installation](https://github.com/nvm-sh/nvm/tree/v0.40.3#installing-and-updating)
@@ -132,15 +134,18 @@ docker pull couchdb:3.4.2
 
 </details>
 
-**3. Open the application folder.** Obtain `Fabric_Asset_Trading_dApp` from the course repository or the lecturer’s distribution. Place the whole folder under `~/Blockchain-Lab/`. Keep the two installations side by side. The Fabric Samples checkout supplies network tools. The course folder contains the DApp you edit. Use a stable path for both.
-
-Open **Terminal A** in the course folder. Run this block there. If you used different locations, adjust the paths. Clearing the two network overrides selects this course network even if an earlier exercise set them. `npm ci` installs dependencies from the course lockfile.
+**3. Clone and open the application folder.** Open **Terminal A** and clone `Fabric_Asset_Trading_dApp` into `~/Blockchain-Lab/` so it sits side by side with `~/fabric-lab/fabric-samples`. (On a shared lab PC, if an old modified copy already exists from a previous section, remove it first with `rm -rf "$HOME/Blockchain-Lab/Fabric_Asset_Trading_dApp"` before cloning.)
 
 ```bash
+mkdir -p "$HOME/Blockchain-Lab"
+cd "$HOME/Blockchain-Lab"
+git clone https://github.com/Sajid-Mahir/Fabric_Asset_Trading_dApp.git
 cd "$HOME/Blockchain-Lab/Fabric_Asset_Trading_dApp"
 unset FABRIC_NETWORK_DIR FABRIC_CHANNEL TRADING_RUNTIME
 npm ci
 ```
+
+The Fabric Samples checkout supplies network tools. The `Fabric_Asset_Trading_dApp` folder contains the DApp you edit. Clearing the network overrides selects this course network even if an earlier exercise set them, and `npm ci` installs dependencies from the course lockfile.
 
 | In the course folder | What you use it for |
 | --- | --- |

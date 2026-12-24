@@ -380,10 +380,6 @@ Start `npm start` in **Terminal B**, then `npm run auditor` in **Terminal C**. R
 
 **Extra checks for an instructor.** For offline contract checks, run `npm ci --prefix chaincode` followed by `npm test`. With both trading desks live, `npm run test:live` creates one uniquely named asset and exercises a complete trade and rejection cases. The auditor checks in Checkpoint 4 use the real third desk separately.
 
-## One-week group extension
-
-Extend the settled sale with **dispatch and delivery confirmation**. Org1 records a shipment reference after settlement. Org2 confirms receipt after dispatch. Keep delivery status separate from ownership, and make each action succeed only once. Reuse the network, channel, identity setup and Gateway connections. Add the chaincode functions, REST routes and browser actions. Demonstrate the final delivery state on the auditor desk, plus one rejected wrong-organization request and one rejected out-of-order request. Older assets should remain readable after the chaincode upgrade.
-
 ## Architecture · Trace a transfer from the desk to the ledger
 
 The three browser tabs are three views of one application. Each desk talks to its own peer through its server-side identity. For settlement, the seller’s Gateway obtains both endorsements. The ordered block then reaches every peer on `mychannel`.

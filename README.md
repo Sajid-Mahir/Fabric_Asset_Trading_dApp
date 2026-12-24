@@ -51,6 +51,17 @@ node --version
 npm --version
 ```
 
+**If `docker info` reports `permission denied` on `/var/run/docker.sock`:** Do **not** run Fabric or `npm` commands with `sudo` (that corrupts cryptographic file permissions). Activate the `docker` group in your current terminal, then re-test `docker info`:
+
+```bash
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+newgrp docker
+docker info --format '{{.ServerVersion}}'
+```
+
+`newgrp docker` applies only to the terminal where you ran it — run `newgrp docker` in any other open terminal too, or sign out of Ubuntu and sign back in so all terminals inherit the `docker` group. If `DOCKER_HOST` was set to a wrong socket path, clear it with `unset DOCKER_HOST`.
+
 <details>
 <summary><b>Install missing tools on a fresh Ubuntu PC</b></summary>
 
@@ -375,6 +386,7 @@ Start `npm start` in **Terminal B**, then `npm run auditor` in **Terminal C**. R
 | `404` on the new owner route, unknown `ReadOwner`, or a write times out | For an Express edit, restart the affected Node server. For a chaincode edit, run `npm run deploy`, rerun `npm run auditor:join` if using Org3, then restart the desks. For a browser edit, reload. After a timeout, read the asset or your private terms before submitting again. |
 | `403` when opening a desk or calling its API | Use `http://127.0.0.1:3101` (or `3102` / `3103`), not `localhost`. Each desk validates the exact `127.0.0.1:<port>` Host header. |
 | All three pages still appear after closing a terminal | Run `ss -ltnp '( sport = :3101 or sport = :3102 or sport = :3103 )'`. One Node process serves the two trading ports and another serves the auditor. Close each from its own terminal. |
+| `permission denied` connecting to `/var/run/docker.sock` | Never use `sudo` with Fabric. Run `sudo systemctl enable --now docker && sudo usermod -aG docker "$USER" && newgrp docker` in each open terminal (or sign out and back in for all terminals), run `unset DOCKER_HOST` if set, then confirm `docker info`. |
 
 **Returning to the intro lab later.** First stop the two Node servers and pause the trading network. Preview `bash scripts/select-network.sh intro` and then run `bash scripts/select-network.sh intro --apply` from the course folder. This releases the trading names and restores the saved intro names. If Lab 1 was parked, start its saved CA containers with `docker compose -f compose/compose-ca.yaml start` from its original test-network folder, then run `./network.sh up -ca` there (include `-s couchdb` if that was its original database). A parked channel retains its earlier blocks. The trading handoff reverses this switch the next time you return. Do not run `./network.sh down` while you have a trading network you want to preserve — `./network.sh down` and the old FabCar recovery handout are teardown tools and remove Fabric containers and ledger data.
 
